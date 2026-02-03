@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Counter</title>
+</head>
+<body>
+
+  <button id="btn">Click</button>
+  <p id="count">0</p>
+
+<script>
+  function counter() {
+    let count = 0;
+    let now = 0;
+
+    return function () {
+      if (now!=0) return;
+
+      count++;
+      document.getElementById("count").textContent = count;
+
+      now = 1;
+
+      setTimeout(() => {
+        now = 0;
+      }, 1000);
+    };
+  }
+
+  const btn = document.getElementById("btn");
+  const c = counter();
+
+  btn.addEventListener("click", c);
+</script>
+
+
+</body>
+</html>
